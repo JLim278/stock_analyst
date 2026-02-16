@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaStock | Professional Stock Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Centered search (shows before first search) -->
+        <div id="centerSearch" class="center-search-container">
+            <h1 class="center-title">AlphaStock <span class="ai-badge">AI</span></h1>
+            <div class="search-box-large">
+                <input type="text" id="tickerInputCenter" placeholder="Enter Ticker (e.g. NVDA)" onkeypress="if(event.key === 'Enter') getAnalysis()">
+                <button onclick="getAnalysis()">Analyze</button>
+            </div>
+        </div>
+
+        <!-- Header (hidden initially, shows after first search) -->
+        <header id="topHeader" style="display: none;">
+            <h1>AlphaStock <span class="ai-badge">AI</span></h1>
+            <div class="search-box">
+                <input type="text" id="tickerInput" placeholder="Enter Ticker (e.g. NVDA)" onkeypress="if(event.key === 'Enter') getAnalysis()">
+                <button onclick="getAnalysis()">Analyze</button>
+            </div>
+        </header>
+
+        <main id="mainDisplay" style="display: none;">
+            <section class="overview">
+                <div class="stat-card">
+                    <h3>Current Price</h3>
+                    <p id="priceDisplay">$0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Moving Average (50-day)</h3>
+                    <p id="maDisplay">$0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>RSI (14)</h3>
+                    <p id="rsiDisplay">0.0</p>
+                </div>
+                <div class="stat-card analyst-rating" id="analystRatingCard">
+                    <h3>Analyst Rating</h3>
+                    <p id="analystRating" class="rating-badge">NEUTRAL</p>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <canvas id="stockChart"></canvas>
+            </section>
+
+            <section class="ai-conclusions" id="conclusions">
+            </section>
+        </main>
+        
+        <div id="loader" class="loader" style="display: none;">Analyzing Market Data...</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
